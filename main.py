@@ -53,6 +53,8 @@ def validate(line: str) -> None:
         raise ValueError("entry must not be only whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if line != line.strip():
+        raise ValueError("entry must not start or end with whitespace")
     if len(line) > MAX_CHARS:
         raise ValueError(
             f"entry is {len(line)} characters, over the {MAX_CHARS} limit"
